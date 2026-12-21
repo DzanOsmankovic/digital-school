@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pogodi broj</title>
+  <style>
+    body { font-family: sans-serif; background: #f8f7f3; padding: 40px; }
+    .box {
+      background: white; border: 2px solid #e5e7eb; border-radius: 14px;
+      padding: 24px; max-width: 420px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tag { color: #d97706; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+    h2 { color: #2563eb; margin: 10px 0; }
+    input, button {
+      padding: 10px 14px; font-size: 16px; border-radius: 8px;
+      border: 1px solid #cbd5e1; margin-top: 10px;
+    }
+    button {
+      background: #1e293b; color: white; border: none; cursor: pointer;
+    }
+    button:hover { background: #334155; }
+    #poruka { margin-top: 18px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="tag">TEŽE</div>
+    <h2>Pogodi broj</h2>
+    <p>Racunar zamisli broj od 1 do 10. Korisnik upise pokusaj, a stranica kaže: Veci je, Manji je ili Pogodio si!</p>
+    <input type="number" id="pogodak" min="1" max="10" placeholder="1 do 10">
+    <button onclick="proveri()">Proveri</button>
+    <div id="poruka"></div>
+  </div>
+
+  <script>
+    const tajniBroj = Math.floor(Math.random() * 10) + 1;
+
+    function proveri() {
+      const unos = document.getElementById("pogodak").value;
+      const pokusaj = parseInt(unos);
+      const poruka = document.getElementById("poruka");
+
+      if (isNaN(pokusaj) || pokusaj < 1 || pokusaj > 10) {
+        poruka.textContent = "Unesi broj od 1 do 10!";
+        poruka.style.color = "#dc2626";
+        return;
+      }
+
+      if (pokusaj < tajniBroj) {
+        poruka.textContent = "Veći je!";
+        poruka.style.color = "#d97706";
+      } else if (pokusaj > tajniBroj) {
+        poruka.textContent = "Manji je!";
+        poruka.style.color = "#d97706";
+      } else {
+        poruka.textContent = "Pogodio si! 🎉";
+        poruka.style.color = "#16a34a";
+      }
+    }
+  </script>
+
+</body>
+</html>

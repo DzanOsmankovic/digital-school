@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator</title>
+  <style>
+    body { font-family: sans-serif; background: #f8f7f3; padding: 40px; }
+    .box {
+      background: white; border: 2px solid #e5e7eb; border-radius: 14px;
+      padding: 24px; max-width: 420px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tag { color: #2563eb; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+    h2 { color: #2563eb; margin: 10px 0; }
+    input, button {
+      padding: 10px 14px; font-size: 16px; border-radius: 8px;
+      border: 1px solid #cbd5e1; margin-top: 10px; margin-right: 6px;
+    }
+    button {
+      background: #1e293b; color: white; border: none; cursor: pointer;
+    }
+    button:hover { background: #334155; }
+    #rezultat { margin-top: 18px; font-size: 20px; font-weight: bold; color: #1e293b; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="tag">SREDNJE</div>
+    <h2>Kalkulator</h2>
+    <p>Dva polja za broj i dugmad Saberi i Oduzmi. Rezultat se ispisuje ispod.</p>
+
+    <input type="number" id="broj1" placeholder="Prvi broj">
+    <input type="number" id="broj2" placeholder="Drugi broj">
+    <br>
+    <button onclick="saberi()">Saberi</button>
+    <button onclick="oduzmi()">Oduzmi</button>
+
+    <div id="rezultat"></div>
+  </div>
+
+  <script>
+    function saberi() {
+      const a = parseInt(document.getElementById("broj1").value);
+      const b = parseInt(document.getElementById("broj2").value);
+      const rez = document.getElementById("rezultat");
+
+      if (isNaN(a) || isNaN(b)) {
+        rez.textContent = "Unesi oba broja!";
+        return;
+      }
+
+      rez.textContent = "Rezultat: " + (a + b);
+    }
+
+    function oduzmi() {
+      const a = parseInt(document.getElementById("broj1").value);
+      const b = parseInt(document.getElementById("broj2").value);
+      const rez = document.getElementById("rezultat");
+
+      if (isNaN(a) || isNaN(b)) {
+        rez.textContent = "Unesi oba broja!";
+        return;
+      }
+
+      rez.textContent = "Rezultat: " + (a - b);
+    }
+  </script>
+
+</body>
+</html>
+

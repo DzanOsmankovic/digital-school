@@ -1,0 +1,16 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f1ea;
+    padding: 30px;
+}
+
+#ispis {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #222;
+}
+
+.kreni {
+    font-feight: bold;
+    color: green;
+}

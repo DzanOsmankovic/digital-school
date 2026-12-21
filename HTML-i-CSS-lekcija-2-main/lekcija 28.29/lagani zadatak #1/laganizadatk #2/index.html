@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pozdrav prema dobu dana</title>
+  <style>
+    body { font-family: sans-serif; background: #f8f7f3; padding: 40px; }
+    .box {
+      background: white; border: 2px solid #e5e7eb; border-radius: 14px;
+      padding: 24px; max-width: 420px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tag { color: #d97706; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+    h2 { color: #2563eb; margin: 10px 0; }
+    #pozdrav { font-size: 36px; color: #1e293b; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="tag">TEŽE</div>
+    <h2>Pozdrav prema dobu dana</h2>
+    <p>Naslov pokazuje pozdrav prema trenutnom satu računara.</p>
+    <h1 id="pozdrav"></h1>
+  </div>
+
+  <script>
+    const sat = new Date().getHours();
+    const naslov = document.getElementById("pozdrav");
+
+    if (sat < 12) {
+      naslov.textContent = "Dobro jutro";
+    } else if (sat < 18) {
+      naslov.textContent = "Dobar dan";
+    } else {
+      naslov.textContent = "Dobro veče";
+    }
+  </script>
+
+</body>
+</html>
